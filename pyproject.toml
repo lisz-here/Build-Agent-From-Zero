@@ -1,0 +1,22 @@
+[project]
+name = "agents"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents>=0.7.17",
+    "langchain-openai>=1.6.4",
+    "langchain[mcp]>=1.4.2",
+    "openai>=3.19.0",
+    "prompt-toolkit>=3.0.53",
+    "tavily-python>=0.8.4",
+]
+
+[project.scripts]
+agents = "agents.main:main"
+agents-test-model = "agents.model_check:main"
+
+[build-system]
+requires = ["uv_build>=0.12.16,<0.13.0"]
+build-backend = "uv_build"
