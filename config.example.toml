@@ -1,0 +1,59 @@
+# 示例配置文件：复制为 config.toml 后填入实际服务地址与密钥即可使用
+#   cp config.example.toml config.toml
+# 注意：config.toml 已被 .gitignore 忽略，请勿将真实密钥提交到版本库。
+
+[llm]
+# 默认模型 ID；可通过 CLI `--model` 或环境变量 `AGENTS_MODEL` 临时覆盖
+model = "your-model-id"
+# OpenAI 兼容接口地址（通常以 /v1 结尾）
+base_url = "http://127.0.0.1:8000/v1"
+# 模型服务 API Key；若本地推理服务不校验鉴权可保持 "EMPTY"
+api_key = "EMPTY"
+# 是否启用 OpenAI Responses API（默认使用 Chat Completions）
+use_responses_api = false
+temperature = 0.0
+timeout = 120
+max_retries = 2
+
+# 独立的模型连通性测试配置，供 `uv run agents-test-model` 使用
+[model-test]
+model = "your-model-id"
+base_url = "http://127.0.0.1:8000/v1"
+api_key = "EMPTY"
+# 接口协议："chat" 或 "responses"
+api = "chat"
+timeout = 30
+# 若服务端未实现 GET /models，可设为 true 跳过模型列表探测
+skip_model_list = false
+system_prompt = "You are a helpful assistant."
+
+[agent]
+system_prompt = "你是一个运行在内网环境中的智能助手。"
+
+[filesystem]
+# 文件工具通过 `/workspace/` 暴露的本地根目录（相对配置文件所在目录解析）
+workspace_root = "."
+virtual_mode = true
+max_file_size_mb = 10
+
+[tools]
+# 可选：Tavily 联网搜索 API Key（推荐通过环境变量 TAVILY_API_KEY 传入；留空则不启用）
+tavily_api_key = ""
+
+[mcp.firecrawl]
+# 是否启用 Firecrawl 远程 MCP 工具
+enabled = false
+url = "https://mcp.firecrawl.dev/v2/mcp"
+# 推荐通过环境变量 FIRECRAWL_API_KEY 传入；留空时仅使用官方免密额度
+api_key = ""
+
+[memory]
+# 领域隔离的 SQLite 短期记忆；设为 false 时跳过初始化且不注册记忆工具
+enabled = true
+path = ".agents/short_term_memory.sqlite3"
+ttl_hours = 24
+timezone = "Asia/Shanghai"
+# 单用户每日写入条数上限；0 表示不限制
+max_items_per_user_per_day = 0
+recall_limit = 6
+cross_domain_recall = true

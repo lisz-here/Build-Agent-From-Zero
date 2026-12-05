@@ -186,7 +186,13 @@ uv run agents "请介绍一下你自己"
 
 ### 1. 准备配置
 
-在项目根目录创建 `config.toml`：
+复制示例配置并按实际模型服务修改 `config.toml`：
+
+```bash
+cp config.example.toml config.toml
+```
+
+配置项参考：
 
 ```toml
 [llm]
@@ -426,6 +432,7 @@ uv run python -m unittest discover -s tests -v
 ```text
 .
 ├── pyproject.toml            # 依赖与 agents / agents-test-model 控制台命令
+├── config.example.toml       # 配置模板（无敏感信息，可提交）
 ├── config.toml               # 本地配置，含密钥，已被 git 忽略
 ├── README.md
 ├── scripts/test_model.py     # 模型端点检测脚本入口
